@@ -1,0 +1,469 @@
+{
+	"info": {
+		"name": "Flow API - Product Variant & Bundle Management",
+		"description": "Complete API collection for Flow Suite - Product Variant & Bundle Management System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5187",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "Get All Products",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products?pageNumber=1&pageSize=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products"],
+							"query": [
+								{
+									"key": "pageNumber",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Products with Search",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products?search=T-Shirt&pageNumber=1&pageSize=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products"],
+							"query": [
+								{
+									"key": "search",
+									"value": "T-Shirt"
+								},
+								{
+									"key": "pageNumber",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Product by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Sneakers\",\n  \"description\": \"Running shoes\",\n  \"active\": true,\n  \"variantOptions\": [\n    {\n      \"name\": \"Color\",\n      \"values\": [\"Black\", \"White\"]\n    },\n    {\n      \"name\": \"Size\",\n      \"values\": [\"8\", \"9\", \"10\"]\n    }\n  ],\n  \"variants\": [\n    {\n      \"sku\": \"SNEAKERS-BLACK-8\",\n      \"price\": 1299,\n      \"stockQty\": 20,\n      \"optionMap\": {\n        \"Color\": \"Black\",\n        \"Size\": \"8\"\n      }\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/products",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products"]
+						}
+					}
+				},
+				{
+					"name": "Update Product",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"T-Shirt Updated\",\n  \"description\": \"Updated description\",\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Product",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "1"]
+						}
+					}
+				},
+				{
+					"name": "Bulk Create Variants",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"variants\": [\n    {\n      \"sku\": \"TS-RED-S\",\n      \"price\": 299,\n      \"stockQty\": 10,\n      \"optionMap\": {\n        \"Color\": \"Red\",\n        \"Size\": \"S\"\n      }\n    },\n    {\n      \"sku\": \"TS-RED-M\",\n      \"price\": 299,\n      \"stockQty\": 5,\n      \"optionMap\": {\n        \"Color\": \"Red\",\n        \"Size\": \"M\"\n      }\n    },\n    {\n      \"sku\": \"TS-BLUE-S\",\n      \"price\": 299,\n      \"stockQty\": 8,\n      \"optionMap\": {\n        \"Color\": \"Blue\",\n        \"Size\": \"S\"\n      }\n    },\n    {\n      \"sku\": \"TS-BLUE-M\",\n      \"price\": 299,\n      \"stockQty\": 12,\n      \"optionMap\": {\n        \"Color\": \"Blue\",\n        \"Size\": \"M\"\n      }\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/products/1/variants:bulk",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "products", "1", "variants:bulk"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Variants",
+			"item": [
+				{
+					"name": "Get All Variants",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/variants?pageNumber=1&pageSize=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "variants"],
+							"query": [
+								{
+									"key": "pageNumber",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Variants with Search",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/variants?search=TS-RED&pageNumber=1&pageSize=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "variants"],
+							"query": [
+								{
+									"key": "search",
+									"value": "TS-RED"
+								},
+								{
+									"key": "pageNumber",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Variant by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/variants/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "variants", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Variant",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"price\": 349,\n  \"stockQty\": 15,\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/variants/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "variants", "1"]
+						}
+					}
+				},
+				{
+					"name": "Adjust Stock",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"delta\": -3,\n  \"reason\": \"Sale\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/variants/1/stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "variants", "1", "stock"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Bundles",
+			"item": [
+				{
+					"name": "Get All Bundles",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/bundles?pageNumber=1&pageSize=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bundles"],
+							"query": [
+								{
+									"key": "pageNumber",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": "",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Bundles with Search",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/bundles?search=Back-to-School&pageNumber=1&pageSize=10",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bundles"],
+							"query": [
+								{
+									"key": "search",
+									"value": "Back-to-School"
+								},
+								{
+									"key": "pageNumber",
+									"value": "1"
+								},
+								{
+									"key": "pageSize",
+									"value": "10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Bundle by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/bundles/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bundles", "1"]
+						}
+					}
+				},
+				{
+					"name": "Create Bundle",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Back-to-School Set\",\n  \"bundlePrice\": 999,\n  \"active\": true,\n  \"items\": [\n    {\n      \"itemType\": \"VARIANT\",\n      \"itemId\": 1,\n      \"qty\": 1\n    },\n    {\n      \"itemType\": \"VARIANT\",\n      \"itemId\": 5,\n      \"qty\": 1\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/bundles",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bundles"]
+						}
+					}
+				},
+				{
+					"name": "Create Bundle with MASTER",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Summer Combo\",\n  \"bundlePrice\": 1299,\n  \"active\": true,\n  \"items\": [\n    {\n      \"itemType\": \"MASTER\",\n      \"itemId\": 1,\n      \"qty\": 2\n    },\n    {\n      \"itemType\": \"VARIANT\",\n      \"itemId\": 6,\n      \"qty\": 1\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/bundles",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bundles"]
+						}
+					}
+				},
+				{
+					"name": "Update Bundle",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Back-to-School Set Updated\",\n  \"bundlePrice\": 1099,\n  \"active\": true,\n  \"items\": [\n    {\n      \"itemType\": \"VARIANT\",\n      \"itemId\": 1,\n      \"qty\": 2\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/bundles/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bundles", "1"]
+						}
+					}
+				},
+				{
+					"name": "Delete Bundle",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/bundles/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bundles", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Bundle Stock",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/bundles/1/stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bundles", "1", "stock"]
+						}
+					}
+				},
+				{
+					"name": "Reserve Bundle",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"qty\": 2\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/bundles/1/reserve",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bundles", "1", "reserve"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Settings",
+			"item": [
+				{
+					"name": "Get Stock Settings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/settings/stock",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "settings", "stock"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
+
