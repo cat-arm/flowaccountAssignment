@@ -1,0 +1,61 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build outputs
+dist/
+build/
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+backend/Flow.Api/flow.db
+backend/Flow.Api/flow.db-shm
+backend/Flow.Api/flow.db-wal
+
+# Angular
+frontend/.angular/
+frontend/dist/
+
+# .NET
+backend/**/bin/
+backend/**/obj/
+backend/**/.vs/
+
+# Migration backups (optional - uncomment if you don't want to commit migrations)
+# backend/**/Migrations/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
